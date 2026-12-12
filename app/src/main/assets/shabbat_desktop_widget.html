@@ -342,6 +342,25 @@
       color: #f8fafc;
       min-height: 100vh;
     }
+
+    .text-\[10px\] { font-size: 10px; line-height: 1.25; }
+    .h-\[4\.8rem\] { height: 4.8rem; }
+    .leading-none { line-height: 1; }
+    .leading-tight { line-height: 1.25; }
+    .ring-sky-400 { --tw-ring-color: rgb(56, 189, 248); box-shadow: 0 0 0 1px rgb(56, 189, 248); }
+    @media (min-width: 640px) {
+      .sm\:block { display: block !important; }
+    }
+
+
+    .w-24 { width: 6rem; }
+    .max-h-\[26rem\] { max-height: 26rem; }
+    @media (min-width: 640px) {
+      .sm\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .sm\:col-span-5 { grid-column: span 5 / span 5; }
+      .sm\:col-span-7 { grid-column: span 7 / span 7; }
+    }
+
     .glass-card {
       background: rgba(30, 41, 59, 0.82);
       backdrop-filter: blur(12px);
@@ -622,7 +641,7 @@
         data-tab="desktop"
         class="tab-btn py-3 px-2 text-center border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition"
       >
-        🔔 알람·배경·자동시작
+        📖 성경 말씀 & 알람
       </button>
     </div>
 
@@ -776,13 +795,6 @@
         <div id="calendarGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5">
           <!-- JS로 렌더링 -->
         </div>
-
-        <div class="pt-2 border-t border-slate-800 space-y-1.5">
-          <p class="text-xs font-bold text-amber-300">📆 이번 달 샤밧 · 성경 절기 전체 보기 (터치하면 시간 확인)</p>
-          <div id="monthSpecialList" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-56 overflow-y-auto pr-0.5">
-            <!-- JS로 렌더링 -->
-          </div>
-        </div>
       </div>
 
       <div id="selectedDateDetailCard" class="glass-sub rounded-xl p-4 border-l-4 border-l-amber-400 space-y-1.5">
@@ -827,6 +839,13 @@
               📖 이 주 토라포션 본문 & 시간표 보기
             </button>
           </div>
+        </div>
+      </div>
+
+      <div class="glass-sub rounded-xl p-3.5 sm:p-4 space-y-2">
+        <p class="text-xs font-bold text-amber-300">📆 이번 달 샤밧 · 성경 절기 전체 보기 (터치하면 위 샤밧 시간 확인)</p>
+        <div id="monthSpecialList" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-56 overflow-y-auto pr-0.5">
+          <!-- JS로 렌더링 -->
         </div>
       </div>
 
@@ -937,8 +956,53 @@
       </div>
     </div>
 
-    <!-- 탭 4: 창 없이 바탕화면 배경에 고정하기 & 올인원 자동시작 설치기 -->
+    <!-- 탭 4: 성경 말씀 읽기 & 샤밧 알람 -->
     <div id="tabPanelDesktop" class="hidden p-4 sm:p-5 space-y-4">
+
+      <div id="bibleReaderCard" class="glass-sub rounded-xl p-4 space-y-3 border-l-4 border-l-sky-400">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-extrabold text-sky-300">
+            📖 성경 말씀 보기 (개역한글 66권 · 샤밧 핵심 말씀)
+          </h2>
+          <div class="flex items-center gap-1.5">
+            <button id="btnBibleFontMinus" type="button" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition">가-</button>
+            <button id="btnBibleFontPlus" type="button" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition">가+</button>
+            <button id="btnCopyBibleText" type="button" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-bold transition">📋 복사</button>
+          </div>
+        </div>
+
+        <!-- 빠른 테마별 오프라인 말씀 & 이번 주 토라포션 바로가기 -->
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" id="btnBibleThisWeek" class="bible-preset-btn px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 text-xs font-bold transition">✨ 이번 주 토라포션</button>
+          <button type="button" data-bible-preset="shabbat" class="bible-preset-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition">🕯 샤밧 핵심 말씀</button>
+          <button type="button" data-bible-preset="psalms" class="bible-preset-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition">🎵 안식일 시편</button>
+          <button type="button" data-bible-preset="israel" class="bible-preset-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition">🇮🇱 이스라엘 회복</button>
+        </div>
+
+        <!-- 성경 66권 전체 장별 선택 -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-1 border-t border-slate-800">
+          <div class="flex items-center gap-2 sm:col-span-7">
+            <select id="bibleBookSelect" class="flex-1 bg-slate-900/90 text-slate-100 text-xs font-semibold px-2.5 py-2 rounded-lg border border-slate-700 focus:outline-none focus:border-amber-400"></select>
+            <select id="bibleChapterSelect" class="w-24 bg-slate-900/90 text-slate-100 text-xs font-semibold px-2.5 py-2 rounded-lg border border-slate-700 focus:outline-none focus:border-amber-400"></select>
+          </div>
+          <div class="flex items-center gap-1.5 sm:col-span-5">
+            <button id="btnBiblePrevCh" type="button" class="flex-1 px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition">◀ 이전</button>
+            <button id="btnBibleLoadCh" type="button" class="flex-1 px-2.5 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold transition">말씀 읽기</button>
+            <button id="btnBibleNextCh" type="button" class="flex-1 px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition">다음 ▶</button>
+          </div>
+        </div>
+
+        <!-- 성경 본문 표시 영역 -->
+        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5 sm:p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 pb-2 border-b border-slate-800">
+            <span id="bibleReaderTitle" class="text-sm font-extrabold text-amber-300">🕯 샤밧 핵심 말씀</span>
+            <span id="bibleReaderSub" class="text-[11px] text-slate-400">오프라인 내장 · 개역한글</span>
+          </div>
+          <div id="bibleVerseContainer" class="space-y-2.5 max-h-[26rem] overflow-y-auto pr-1 leading-relaxed text-sm text-slate-100">
+            <!-- JS로 성경 말씀 렌더링 -->
+          </div>
+        </div>
+      </div>
 
       <div id="shabbatAlarmCard" class="glass-sub rounded-xl p-4 space-y-3 border-l-4 border-l-amber-400">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -985,157 +1049,6 @@
           </button>
         </div>
         <p id="alarmActionMsg" class="text-xs text-emerald-300 hidden"></p>
-      </div>
-
-      <div class="glass-sub rounded-xl p-4 space-y-3 border-l-4 border-l-emerald-400">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base font-extrabold text-emerald-300">
-            🚀 원클릭 윈도우 시작프로그램 & 바탕화면 바로가기 설치기
-          </h2>
-          <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">HTML 파일 내장형 .bat</span>
-        </div>
-        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-          아래 버튼에서 내려받는 <code>.bat</code> 파일 안에 위젯 화면 전체가 내장되어 있어, 다른 파일 없이 이 파일 하나만 더블클릭하면 즉시 실행되고 시작프로그램에 등록됩니다.
-        </p>
-
-        <div class="pt-1 flex flex-wrap items-center gap-2.5">
-          <button
-            id="btnDownloadAutoStartup"
-            type="button"
-            class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-lg"
-          >
-            📥 1클릭 자동시작 & 바탕화면 바로가기 설치기 (.bat) 다운로드
-          </button>
-          <button
-            id="btnDownloadBat"
-            type="button"
-            class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow"
-          >
-            🖥 지금 바로 위젯 창으로 열기 (.bat)
-          </button>
-          <button
-            id="btnDownloadRemoveAutoStartup"
-            type="button"
-            class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 font-semibold text-xs transition"
-          >
-            🗑 자동시작 해제기 다운로드
-          </button>
-        </div>
-
-        <p id="toastMessage" class="hidden text-xs font-semibold text-emerald-400 pt-1"></p>
-      </div>
-
-      <div class="glass-sub rounded-xl p-4 space-y-3 border-l-4 border-l-amber-400">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base font-extrabold text-amber-300">
-            📌 창을 아예 안 띄우고 '실제 윈도우 바탕화면 배경'에 고정하기
-          </h2>
-          <span class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 font-bold">창 제로 · 배경화면 직결</span>
-        </div>
-        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-          현재 선택된 주의 토라포션과 샤밧 시간, 1개월 유대력 달력을 1920×1080 고화질 바탕화면 배경으로 즉시 적용합니다.
-        </p>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 flex flex-col justify-between space-y-2.5">
-            <div>
-              <p class="text-xs font-bold text-emerald-300">방법 A: 원클릭 자동 배경 지정 (.bat 파일 1개 실행)</p>
-              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                더블클릭 한 번이면 내 PC 바탕화면 배경 우측에 현재 주 토라포션과 유대력 달력이 즉시 박힙니다!
-              </p>
-            </div>
-            <button
-              id="btnDownloadSetWallpaperBat"
-              type="button"
-              class="w-full py-2.5 px-3 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-lg"
-            >
-              ⚡ 2단계: 원클릭 바탕화면 배경 자동적용기 (.bat)
-            </button>
-          </div>
-
-          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 flex flex-col justify-between space-y-2.5">
-            <div>
-              <p class="text-xs font-bold text-amber-300">방법 B: 이미지(.png)로 받아서 우클릭 배경 지정</p>
-              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                다운로드한 이미지 위에서 <strong>마우스 우클릭 → [바탕 화면 배경으로 설정]</strong>을 누르세요.
-              </p>
-            </div>
-            <button
-              id="btnDownloadWallpaperImg"
-              type="button"
-              class="w-full py-2.5 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-lg"
-            >
-              🖼 1단계: 바탕화면 배경 이미지(1920×1080) 다운로드
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="glass-sub rounded-xl p-4 space-y-3 border-l-4 border-l-sky-400">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base font-bold text-sky-300">
-            🖼 알리익스프레스 LCD 디스플레이 액자 & 구글 네스트 연동
-          </h2>
-          <span class="text-xs px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-semibold">3.5인치 ~ 10.1인치 · Nest Hub</span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-2 flex flex-col justify-between">
-            <div>
-              <p class="text-xs font-bold text-sky-300">① HDMI / Type-C 보조모니터형 액자</p>
-              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                위젯 창을 LCD 액자 화면으로 끌어다 놓은 뒤 아래 버튼을 누르면 가로형 전체화면 대시보드로 전환됩니다.
-              </p>
-            </div>
-            <button
-              id="btnOpenLcdModeCard"
-              type="button"
-              class="w-full py-2 px-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs transition"
-            >
-              🖼 LCD 액자 라이브 전체화면 모드 켜기
-            </button>
-          </div>
-
-          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-2 flex flex-col justify-between">
-            <div>
-              <p class="text-xs font-bold text-amber-300">② SD카드·USB 액자 / 구글 네스트 허브 포토앨범</p>
-              <select
-                id="lcdResolutionSelect"
-                aria-label="LCD 액자 해상도 선택"
-                class="w-full mt-2 bg-slate-950 text-slate-200 text-xs px-2.5 py-1.5 rounded border border-slate-700"
-              >
-                <option value="800x480" selected>📐 800 × 480 (5인치·7인치 표준 LCD)</option>
-                <option value="480x320">📐 480 × 320 (3.5인치 IPS 소형 액자)</option>
-                <option value="1024x600">📐 1024 × 600 (7인치·10.1인치 · Nest Hub 2)</option>
-                <option value="1920x1080">📐 1920 × 1080 (Full HD 디지털 액자)</option>
-              </select>
-            </div>
-            <button
-              id="btnDownloadLcdPng"
-              type="button"
-              class="w-full py-2 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition"
-            >
-              📸 선택한 해상도로 액자용 PNG 이미지 저장
-            </button>
-          </div>
-        </div>
-
-        <div class="pt-2 flex flex-wrap items-center gap-2 border-t border-slate-800">
-          <button
-            id="btnCopyStartupCmd"
-            type="button"
-            class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-semibold transition"
-          >
-            📋 'shell:startup' 명령어 복사하기
-          </button>
-          <button
-            id="btnCopySummary"
-            type="button"
-            class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-semibold transition"
-          >
-            📋 이번 주 토라포션 요약 텍스트 복사
-          </button>
-        </div>
       </div>
     </div>
 
@@ -2523,7 +2436,7 @@
         if (isToday) {
           borderClass = "border-amber-400 bg-amber-500/15 ring-1 ring-amber-400";
         } else if (isSelected) {
-          borderClass = "border-sky-400 bg-sky-500/15";
+          borderClass = "border-sky-400 bg-sky-500/20 ring-1 ring-sky-400";
         } else if (ev && ev.type === "holiday") {
           borderClass = "border-purple-500/50 bg-purple-500/10";
         } else if ((ev && ev.type === "rosh") || isRoshChodesh) {
@@ -2532,19 +2445,24 @@
           borderClass = "border-sky-500/40 bg-sky-500/10";
         }
 
-        const mobileHeb = `${heb.monthKo.replace("월", "").slice(0, 2)}${heb.day}`;
-        let badgeHtml = "";
+        const mobileHebMonth = heb.monthKo.replace("월", "").slice(0, 2);
+        const mobileHebDay = `${heb.day}일`;
+        let mobileIconHtml = "";
+        let desktopBadgeHtml = "";
         if (ev) {
           let badgeColor = "text-sky-300";
           let mobileIcon = "🕯";
           if (ev.type === "holiday") { badgeColor = "text-purple-300"; mobileIcon = "🕎"; }
           if (ev.type === "rosh") { badgeColor = "text-emerald-300"; mobileIcon = "🌙"; }
           if (ev.type === "erev") { badgeColor = "text-amber-300"; mobileIcon = "✨"; }
-          badgeHtml = `<p class="text-xs sm:text-[10px] font-bold truncate ${badgeColor} mt-0.5"><span class="sm:hidden">${mobileIcon}</span><span class="hidden sm:inline">${ev.title}</span></p>`;
+          mobileIconHtml = `<span class="sm:hidden text-[11px] leading-none shrink-0">${mobileIcon}</span>`;
+          desktopBadgeHtml = `<p class="hidden sm:block text-[10px] font-bold truncate ${badgeColor} mt-0.5">${ev.title}</p>`;
         } else if (isRoshChodesh) {
-          badgeHtml = `<p class="text-xs sm:text-[10px] font-bold truncate text-emerald-300 mt-0.5"><span class="sm:hidden">🌙</span><span class="hidden sm:inline">🌙 초하루</span></p>`;
+          mobileIconHtml = `<span class="sm:hidden text-[11px] leading-none shrink-0">🌙</span>`;
+          desktopBadgeHtml = `<p class="hidden sm:block text-[10px] font-bold truncate text-emerald-300 mt-0.5">🌙 초하루</p>`;
         } else if (isShabbat) {
-          badgeHtml = `<p class="text-xs sm:text-[10px] font-semibold truncate text-sky-300 mt-0.5"><span class="sm:hidden">🕯</span><span class="hidden sm:inline">🕯 샤밧</span></p>`;
+          mobileIconHtml = `<span class="sm:hidden text-[11px] leading-none shrink-0">🕯</span>`;
+          desktopBadgeHtml = `<p class="hidden sm:block text-[10px] font-semibold truncate text-sky-300 mt-0.5">🕯 샤밧</p>`;
         }
 
         const dayNumColor =
@@ -2558,15 +2476,20 @@
           <button
             type="button"
             data-iso="${iso}"
-            class="cal-day-btn min-w-0 h-[4.6rem] sm:h-20 p-1 sm:p-1.5 rounded-lg border text-left flex flex-col justify-between overflow-hidden transition ${borderClass}"
+            class="cal-day-btn min-w-0 h-[4.8rem] sm:h-20 p-1 sm:p-1.5 rounded-lg border text-left flex flex-col justify-between overflow-hidden transition ${borderClass}"
           >
             <div class="flex items-center justify-between w-full gap-0.5 min-w-0">
-              <span class="text-sm font-extrabold ${isToday ? 'bg-amber-400 text-slate-950 px-1.5 rounded sm:bg-transparent sm:px-0 ' + (curDate.getDay() === 0 ? 'sm:text-rose-400' : curDate.getDay() === 6 ? 'sm:text-sky-300' : 'sm:text-white') : dayNumColor}">${d}</span>
+              <span class="text-sm font-extrabold leading-none ${isToday ? 'bg-amber-400 text-slate-950 px-1 py-0.5 rounded sm:bg-transparent sm:px-0 ' + (curDate.getDay() === 0 ? 'sm:text-rose-400' : curDate.getDay() === 6 ? 'sm:text-sky-300' : 'sm:text-white') : dayNumColor}">${d}</span>
+              ${mobileIconHtml}
               ${isToday ? '<span class="hidden sm:inline text-[9px] px-1 rounded bg-amber-400 text-slate-950 font-extrabold whitespace-nowrap shrink-0">오늘</span>' : ""}
             </div>
             <div class="w-full min-w-0 overflow-hidden">
-              <p class="text-[11px] sm:text-[10px] text-amber-200 font-semibold truncate"><span class="sm:hidden">${mobileHeb}</span><span class="hidden sm:inline">${heb.shortKo}</span></p>
-              ${badgeHtml}
+              <div class="sm:hidden flex flex-col leading-tight">
+                <span class="text-[10px] text-amber-300 font-medium">${mobileHebMonth}</span>
+                <span class="text-[11px] text-amber-100 font-bold">${mobileHebDay}</span>
+              </div>
+              <p class="hidden sm:block text-[10px] text-amber-200 font-semibold truncate">${heb.shortKo}</p>
+              ${desktopBadgeHtml}
             </div>
           </button>
         `);
@@ -2617,6 +2540,7 @@
           selectedIsoDate = btn.getAttribute("data-iso");
           updateSelectedDateDetail(selectedIsoDate);
           renderHebrewCalendar();
+          document.getElementById("selectedDateDetailCard")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
         });
       });
 
@@ -3268,7 +3192,7 @@
       };
 
       document.getElementById("btnEnterLcdMode")?.addEventListener("click", openLcdModal);
-      document.getElementById("btnOpenLcdModeCard").addEventListener("click", openLcdModal);
+      document.getElementById("btnOpenLcdModeCard")?.addEventListener("click", openLcdModal);
       document.getElementById("btnExitLcdMode").addEventListener("click", closeLcdModal);
 
       document.getElementById("btnLcdFullscreen").addEventListener("click", () => {
@@ -3280,7 +3204,7 @@
         }
       });
 
-      document.getElementById("btnDownloadLcdPng").addEventListener("click", () => {
+      document.getElementById("btnDownloadLcdPng")?.addEventListener("click", () => {
         const res = document.getElementById("lcdResolutionSelect").value;
         generateLcdCardPng(res);
       });
@@ -3398,7 +3322,7 @@
       });
       document.getElementById("btnRefresh").addEventListener("click", syncLiveHebcal);
 
-      document.getElementById("btnDownloadAutoStartup").addEventListener("click", () => {
+      document.getElementById("btnDownloadAutoStartup")?.addEventListener("click", () => {
         const b64Lines = getSelfHtmlBase64Lines();
         const autoInstallBat = [
           "@echo off",
@@ -3446,7 +3370,7 @@
         );
       });
 
-      document.getElementById("btnDownloadBat").addEventListener("click", () => {
+      document.getElementById("btnDownloadBat")?.addEventListener("click", () => {
         const b64Lines = getSelfHtmlBase64Lines();
         const runNowBat = [
           "@echo off",
@@ -3478,7 +3402,7 @@
         );
       });
 
-      document.getElementById("btnDownloadRemoveAutoStartup").addEventListener("click", () => {
+      document.getElementById("btnDownloadRemoveAutoStartup")?.addEventListener("click", () => {
         const removeBat = [
           "@echo off",
           "chcp 65001 >nul",
@@ -3492,11 +3416,11 @@
         );
       });
 
-      document.getElementById("btnCopyStartupCmd").addEventListener("click", () => {
+      document.getElementById("btnCopyStartupCmd")?.addEventListener("click", () => {
         copyTextSafe("shell:startup", "✔ 'shell:startup' 복사 완료! 키보드 [윈도우키 + R]을 누르고 붙여넣으세요.");
       });
 
-      document.getElementById("btnCopySummary").addEventListener("click", () => {
+      document.getElementById("btnCopySummary")?.addEventListener("click", () => {
         const item = getWeekData(currentIndex);
         const summaryText = [
           `[이번 주 토라포션: ${item.koTitle} (${item.enTitle})]`,
@@ -3710,6 +3634,226 @@
         }
       }, 15000);
     })();
+  
+    // ================= 성경 말씀 보기 (오프라인 핵심 말씀 + 66권 전체 장별 읽기) =================
+    const BIBLE_BOOKS = [
+      [1,"창세기",50],[2,"출애굽기",40],[3,"레위기",27],[4,"민수기",36],[5,"신명기",34],
+      [6,"여호수아",24],[7,"사사기",21],[8,"룻기",4],[9,"사무엘상",31],[10,"사무엘하",24],
+      [11,"열왕기상",22],[12,"열왕기하",25],[13,"역대상",29],[14,"역대하",36],[15,"에스라",10],
+      [16,"느헤미야",13],[17,"에스더",10],[18,"욥기",42],[19,"시편",150],[20,"잠언",31],
+      [21,"전도서",12],[22,"아가",8],[23,"이사야",66],[24,"예레미야",52],[25,"예레미야애가",5],
+      [26,"에스겔",48],[27,"다니엘",12],[28,"호세아",14],[29,"요엘",3],[30,"아모스",9],
+      [31,"오바댜",1],[32,"요나",4],[33,"미가",7],[34,"나훔",3],[35,"하박국",3],
+      [36,"스바냐",3],[37,"학개",2],[38,"스가랴",14],[39,"말라기",4],
+      [40,"마태복음",28],[41,"마가복음",16],[42,"누가복음",24],[43,"요한복음",21],[44,"사도행전",28],
+      [45,"로마서",16],[46,"고린도전서",16],[47,"고린도후서",13],[48,"갈라디아서",6],[49,"에베소서",6],
+      [50,"빌립보서",4],[51,"골로새서",4],[52,"데살로니가전서",5],[53,"데살로니가후서",3],[54,"디모데전서",6],
+      [55,"디모데후서",4],[56,"디도서",3],[57,"빌레몬서",1],[58,"히브리서",13],[59,"야고보서",5],
+      [60,"베드로전서",5],[61,"베드로후서",3],[62,"요한일서",5],[63,"요한이서",1],[64,"요한삼서",1],
+      [65,"유다서",1],[66,"요한계시록",22]
+    ];
+
+    const OFFLINE_BIBLE_PRESETS = {
+      shabbat: {
+        title: "🕯 샤밧·안식일 핵심 말씀",
+        sub: "오프라인 내장 · 개역한글",
+        verses: [
+          { ref: "창세기 2:1-3", text: "천지와 만물이 다 이루니라. 하나님의 지으시던 일이 일곱째 날이 이를 때에 마치니 그 지으시던 일이 다하므로 일곱째 날에 안식하시니라. 하나님이 일곱째 날을 복 주사 거룩하게 하셨으니 이는 하나님이 그 창조하시며 만드시던 모든 일을 마치시고 이 날에 안식하셨음이더라." },
+          { ref: "출애굽기 20:8-11", text: "안식일을 기억하여 거룩히 지키라. 엿새 동안은 힘써 네 모든 일을 행할 것이나 제 칠일은 너의 하나님 여호와의 안식일인즉 너나 네 아들이나 네 딸이나 네 남종이나 네 여종이나 네 육축이나 네 문안에 유하는 객이라도 아무 일도 하지 말라." },
+          { ref: "신명기 6:4-5 (쉐마)", text: "이스라엘아 들으라 우리 하나님 여호와는 오직 하나인 여호와시니 너는 마음을 다하고 성품을 다하고 힘을 다하여 네 하나님 여호와를 사랑하라." },
+          { ref: "민수기 6:24-26 (아론의 축도)", text: "여호와는 네게 복을 주시고 너를 지키시기를 원하며, 여호와는 그 얼굴로 네게 비취사 은혜 베푸시기를 원하며, 여호와는 그 얼굴을 네게로 향하여 드사 평강 주시기를 원하노라." },
+          { ref: "이사야 58:13-14", text: "만일 안식일에 네 발을 금하여 내 성일에 오락을 행치 아니하고 안식일을 일컬어 즐거운 날이라, 여호와의 성일을 존귀한 날이라 하여 이를 존귀히 여기고 네 길로 행치 아니하며 네 오락을 구치 아니하며 사사로운 말을 하지 아니하면, 네가 여호와의 안에서 즐거움을 얻을 것이라." }
+        ]
+      },
+      psalms: {
+        title: "🎵 안식일 시편 · 기도와 찬양",
+        sub: "오프라인 내장 · 개역한글",
+        verses: [
+          { ref: "시편 92:1-4 (안식일의 찬송시)", text: "지존자여 십현금과 비파와 수금의 정숙한 소리로 여호와께 감사하며 주의 이름을 찬양하고 아침에 주의 인자하심을 나타내며 밤마다 주의 성실하심을 베풂이 좋으니이다. 여호와여 주의 행사로 나를 기쁘게 하셨으니 주의 손의 행사를 인하여 내가 높이 부르리이다." },
+          { ref: "시편 23:1-3", text: "여호와는 나의 목자시니 내가 부족함이 없으리로다. 그가 나를 푸른 초장에 누이시며 쉴만한 물 가으로 인도하시는도다. 내 영혼을 소생시키시고 자기 이름을 위하여 의의 길로 인도하시는도다." },
+          { ref: "시편 121:1-4", text: "내가 산을 향하여 눈을 들리라 나의 도움이 어디서 올꼬. 나의 도움이 천지를 지으신 여호와에게서로다. 여호와께서 너로 실족지 않게 하시며 너를 지키시는 자가 졸지 아니하시리로다. 이스라엘을 지키시는 자는 졸지도 아니하고 주무시지도 아니하시리로다." },
+          { ref: "시편 122:6-7", text: "예루살렘을 위하여 평안을 구하라 예루살렘을 사랑하는 자는 형통하리로다. 네 성 안에는 평강이 있고 네 궁중에는 형통이 있을지어다." },
+          { ref: "시편 133:1", text: "형제가 연합하여 동거함이 어찌 그리 선하고 아름다운고." }
+        ]
+      },
+      israel: {
+        title: "🇮🇱 이스라엘 회복과 중보 말씀 (RUN)",
+        sub: "오프라인 내장 · 개역한글",
+        verses: [
+          { ref: "룻기 1:16-17", text: "룻이 가로되 나로 어머니를 떠나며 어머니를 따르지 말고 돌아가라 강권하지 마옵소서. 어머니께서 가시는 곳에 나도 가고 어머니께서 유숙하시는 곳에서 나도 유숙하겠나이다. 어머니의 백성이 나의 백성이 되고 어머니의 하나님이 나의 하나님이 되시리니." },
+          { ref: "이사야 62:6-7", text: "예루살렘이여 내가 너의 성벽 위에 파숫군을 세우고 그들로 종일 종야에 잠잠치 않게 하였느니라. 너희 여호와로 기억하시게 하는 자들아 너희는 쉬지 말며 또 여호와께서 예루살렘을 세워 세상에서 찬송을 받게 하시기까지 그로 쉬지 못하시게 하라." },
+          { ref: "에스겔 36:24-26", text: "내가 너희를 열국 중에서 취하여 내고 열국 중에서 모아 데리고 고토에 들어가서 맑은 물로 너희에게 뿌려서 너희로 정결케 하되 곧 너희 모든 더러운 것에서와 모든 우상을 섬김에서 너희를 정결케 할 것이며 또 새 영을 너희 속에 두고 새 마음을 너희에게 주되." },
+          { ref: "로마서 11:25-26", text: "형제들아 너희가 스스로 지혜 있다 함을 면키 위하여 이 비밀을 너희가 모르기를 내가 원치 아니하노니 이 비밀은 이방인의 충만한 수가 들어오기까지 이스라엘의 더러는 완악하게 된 것이라. 그리하여 온 이스라엘이 구원을 얻으리라." }
+        ]
+      }
+    };
+
+    let bibleFontSizePx = Number(localStorage.getItem("shabbat_bible_font_px") || 15);
+    let currentBiblePlainText = "";
+
+    function applyBibleFontSize() {
+      const box = document.getElementById("bibleVerseContainer");
+      if (box) box.style.fontSize = `${bibleFontSizePx}px`;
+      localStorage.setItem("shabbat_bible_font_px", String(bibleFontSizePx));
+    }
+
+    function renderBiblePreset(key) {
+      const preset = OFFLINE_BIBLE_PRESETS[key] || OFFLINE_BIBLE_PRESETS.shabbat;
+      const titleEl = document.getElementById("bibleReaderTitle");
+      const subEl = document.getElementById("bibleReaderSub");
+      const box = document.getElementById("bibleVerseContainer");
+      if (!box) return;
+      titleEl.textContent = preset.title;
+      subEl.textContent = preset.sub;
+      box.innerHTML = preset.verses.map(v => `
+        <div class="rounded-lg bg-slate-900/80 border border-slate-800 p-3 space-y-1">
+          <p class="text-xs font-extrabold text-amber-300">${v.ref}</p>
+          <p class="text-slate-100 leading-relaxed">${v.text}</p>
+        </div>
+      `).join("");
+      currentBiblePlainText = `${preset.title}\n\n` + preset.verses.map(v => `[${v.ref}]\n${v.text}`).join("\n\n");
+      applyBibleFontSize();
+    }
+
+    function populateBibleChapterSelect(bookId, selectChapter = 1) {
+      const book = BIBLE_BOOKS.find(b => b[0] === Number(bookId)) || BIBLE_BOOKS[0];
+      const chSel = document.getElementById("bibleChapterSelect");
+      if (!chSel) return;
+      chSel.innerHTML = Array.from({ length: book[2] }, (_, idx) => {
+        const n = idx + 1;
+        return `<option value="${n}" ${n === Number(selectChapter) ? "selected" : ""}>${n}장</option>`;
+      }).join("");
+    }
+
+    async function loadBibleChapter(bookId, chapterNum) {
+      const book = BIBLE_BOOKS.find(b => b[0] === Number(bookId)) || BIBLE_BOOKS[0];
+      const ch = Math.max(1, Math.min(book[2], Number(chapterNum) || 1));
+      const bookSel = document.getElementById("bibleBookSelect");
+      const chSel = document.getElementById("bibleChapterSelect");
+      if (bookSel) bookSel.value = String(book[0]);
+      populateBibleChapterSelect(book[0], ch);
+      if (chSel) chSel.value = String(ch);
+
+      const titleEl = document.getElementById("bibleReaderTitle");
+      const subEl = document.getElementById("bibleReaderSub");
+      const box = document.getElementById("bibleVerseContainer");
+      if (!box) return;
+
+      titleEl.textContent = `📖 ${book[1]} ${ch}장`;
+      subEl.textContent = "개역한글(KRV) 불러오는 중...";
+      box.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">말씀을 불러오는 중입니다...</p>`;
+
+      try {
+        const res = await fetch(`https://bolls.life/get-text/KRV/${book[0]}/${ch}/`);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const verses = await res.json();
+        if (!Array.isArray(verses) || !verses.length) throw new Error("Empty verses");
+
+        subEl.textContent = `개역한글(KRV) · 총 ${verses.length}절`;
+        box.innerHTML = verses.map(v => {
+          const clean = String(v.text || "").replace(/<[^>]+>/g, "").trim();
+          return `<p class="leading-relaxed"><span class="text-amber-300 font-extrabold text-xs pr-1">${v.verse}</span>${clean}</p>`;
+        }).join("");
+        box.scrollTop = 0;
+        currentBiblePlainText = `${book[1]} ${ch}장 (개역한글)\n\n` + verses.map(v => `${v.verse}. ${String(v.text || "").replace(/<[^>]+>/g, "").trim()}`).join("\n");
+        applyBibleFontSize();
+      } catch (err) {
+        subEl.textContent = "오프라인 상태 · 인터넷 연결 시 66권 전체 열람 가능";
+        box.innerHTML = `
+          <div class="rounded-lg bg-slate-900/80 border border-amber-400/30 p-3 space-y-2 text-xs text-slate-200">
+            <p class="font-bold text-amber-300">📶 현재 인터넷 연결이 없어 ${book[1]} ${ch}장 전체 본문을 불러오지 못했습니다.</p>
+            <p class="text-slate-300">Wi-Fi 또는 모바일 데이터가 연결된 상태에서 다시 <strong>말씀 읽기</strong>를 누르시거나, 위 <strong>샤밧 핵심 말씀 · 안식일 시편 · 이스라엘 회복</strong> 버튼을 눌러 오프라인 내장 말씀을 바로 읽으실 수 있습니다.</p>
+          </div>
+        `;
+      }
+    }
+
+    function openCurrentTorahPortionInBible() {
+      const item = typeof PARASHOT_SCHEDULE !== "undefined" ? PARASHOT_SCHEDULE[currentIndex] : null;
+      const refStr = item ? (item.torah || "") : "";
+      if (!refStr) {
+        loadBibleChapter(1, 1);
+        return;
+      }
+      // Parse Korean book name + starting chapter from e.g. "창세기 41:1 - 44:17"
+      const m = refStr.match(/^([가-힣]+)\s+(\d+)/);
+      if (m) {
+        const matchedBook = BIBLE_BOOKS.find(b => b[1] === m[1]);
+        if (matchedBook) {
+          loadBibleChapter(matchedBook[0], Number(m[2]));
+          return;
+        }
+      }
+      loadBibleChapter(1, 1);
+    }
+
+    function initBibleReader() {
+      const bookSel = document.getElementById("bibleBookSelect");
+      const chSel = document.getElementById("bibleChapterSelect");
+      if (!bookSel || !chSel) return;
+
+      bookSel.innerHTML = BIBLE_BOOKS.map(([id, name], idx) => {
+        const prefix = idx < 39 ? "구약" : "신약";
+        return `<option value="${id}">[${prefix}] ${name}</option>`;
+      }).join("");
+      populateBibleChapterSelect(1, 1);
+
+      bookSel.addEventListener("change", () => {
+        populateBibleChapterSelect(Number(bookSel.value), 1);
+      });
+
+      document.getElementById("btnBibleLoadCh")?.addEventListener("click", () => {
+        loadBibleChapter(Number(bookSel.value), Number(chSel.value));
+      });
+      document.getElementById("btnBiblePrevCh")?.addEventListener("click", () => {
+        const bId = Number(bookSel.value);
+        const ch = Number(chSel.value);
+        if (ch > 1) {
+          loadBibleChapter(bId, ch - 1);
+        } else if (bId > 1) {
+          const prevBook = BIBLE_BOOKS.find(b => b[0] === bId - 1);
+          loadBibleChapter(prevBook[0], prevBook[2]);
+        }
+      });
+      document.getElementById("btnBibleNextCh")?.addEventListener("click", () => {
+        const bId = Number(bookSel.value);
+        const ch = Number(chSel.value);
+        const curBook = BIBLE_BOOKS.find(b => b[0] === bId);
+        if (ch < curBook[2]) {
+          loadBibleChapter(bId, ch + 1);
+        } else if (bId < 66) {
+          loadBibleChapter(bId + 1, 1);
+        }
+      });
+      document.getElementById("btnBibleThisWeek")?.addEventListener("click", openCurrentTorahPortionInBible);
+
+      document.querySelectorAll(".bible-preset-btn[data-bible-preset]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          renderBiblePreset(btn.getAttribute("data-bible-preset"));
+        });
+      });
+
+      document.getElementById("btnBibleFontMinus")?.addEventListener("click", () => {
+        bibleFontSizePx = Math.max(12, bibleFontSizePx - 1);
+        applyBibleFontSize();
+      });
+      document.getElementById("btnBibleFontPlus")?.addEventListener("click", () => {
+        bibleFontSizePx = Math.min(24, bibleFontSizePx + 1);
+        applyBibleFontSize();
+      });
+      document.getElementById("btnCopyBibleText")?.addEventListener("click", () => {
+        if (!currentBiblePlainText) return;
+        navigator.clipboard?.writeText(currentBiblePlainText).then(() => {
+          if (typeof showToast === "function") showToast("📖 성경 말씀이 클립보드에 복사되었습니다!");
+        }).catch(() => {});
+      });
+
+      // Default view: offline Shabbat core scriptures so it's immediately rich even offline
+      renderBiblePreset("shabbat");
+    }
+
+    initBibleReader();
+
   </script>
 </body>
 </html>
